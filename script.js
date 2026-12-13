@@ -13,14 +13,22 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Mobile nav toggle */
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.main-nav');
+  const setNav = (open) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  };
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
-      nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
+      setNav(!nav.classList.contains('open'));
     });
     nav.querySelectorAll('a').forEach((link) =>
-      link.addEventListener('click', () => nav.classList.remove('open'))
+      link.addEventListener('click', () => setNav(false))
     );
+    // Tap outside the menu to close it
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+    });
   }
 
   /* Lightbox */
