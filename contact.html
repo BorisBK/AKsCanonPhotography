@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — AK Scanon Photography</title>
+<title>Contact — AKs Canon Photography</title>
+<meta name="description" content="Book AKs Canon Photography for gigs, festivals, sports, portraits and events. Based in the UK, happy to travel.">
+<meta name="theme-color" content="#0e0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AKs Canon Photography">
+<meta property="og:title" content="Contact — AKs Canon Photography">
+<meta property="og:description" content="Book AKs Canon Photography for gigs, festivals, sports, portraits and events. Based in the UK, happy to travel.">
+<meta property="og:image" content="Photos/homepage/gigs.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-contact">
@@ -26,37 +37,68 @@
 
 <section class="container contact-wrap">
   <div>
+    <p class="gallery-kicker">Contact</p>
     <h1>Let's talk.</h1>
-    <p>Available for gigs, matchdays, festivals, and portrait sessions. Based in the UK, happy to travel. Send a message and I'll get back to you within a couple of days.</p>
-    <p style="margin-top:32px;">
-      <a href="mailto:akscanonphotography@gmail.com" style="color:var(--accent);">akscanonphotography@gmail.com</a>
-    </p>
+    <p>Available for gigs, matchdays, festivals and portrait sessions. Based in the UK, happy to travel. Send a message and I'll get back to you within a couple of days.</p>
+    <ul class="about-list contact-list">
+      <li><b>Gigs &amp; festivals</b> Press and band photography, from small venues to main stages</li>
+      <li><b>Sport</b> Matchday, club and motorsport coverage</li>
+      <li><b>Portraits</b> People, pets and personal projects</li>
+    </ul>
+    <p class="contact-direct">Prefer email? <a href="mailto:akscanonphotography@gmail.com">akscanonphotography@gmail.com</a></p>
   </div>
 
-  <form class="contact-form" id="contact-form">
-    <div>
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" required>
+  <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/akscanonphotography@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New enquiry from the AKs Canon Photography website">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-row">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
     </div>
-    <div>
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
+    <div class="form-row">
+      <div>
+        <label for="type">What do you need?</label>
+        <select id="type" name="shoot_type">
+          <option>Gig / festival</option>
+          <option>Sport</option>
+          <option>Portrait</option>
+          <option>Event</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div>
+        <label for="date">Date (if known)</label>
+        <input type="date" id="date" name="date">
+      </div>
     </div>
     <div>
       <label for="message">Message</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
+      <textarea id="message" name="message" rows="6" required placeholder="Where, when and what you have in mind"></textarea>
     </div>
     <button type="submit">Send message</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </section>
 
 <footer class="site-footer">
   <div class="container">
-    <span class="logo" style="font-size:18px;">AK Scanon</span>
+    <span class="logo" style="font-size:18px;">AKs Canon Photography</span>
     <nav class="foot-links">
       <a href="index.html">Home</a>
       <a href="gigs.html">Gigs</a>
       <a href="sports.html">Sports</a>
+      <a href="nature-and-wildlife.html">Nature</a>
+      <a href="portraits.html">Portraits</a>
+      <a href="arsenal-parade.html">Arsenal Parade</a>
+      <a href="madcool.html">MadCool</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="foot-social">
       <a href="https://www.instagram.com/akscanonphotography/" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram">
@@ -73,9 +115,33 @@
 
 <script src="script.js"></script>
 <script>
-  document.getElementById('contact-form').addEventListener('submit', function (e) {
+  const form = document.getElementById('contact-form');
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    alert('This form is a placeholder — connect it to Formspree, Getform, or your own backend to actually receive messages.');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Send failed');
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = "Thanks! Your message has been sent. I'll get back to you within a couple of days.";
+    } catch (err) {
+      status.classList.add('err');
+      status.innerHTML = 'Sorry, that didn\'t send. Please email me directly at <a href="mailto:akscanonphotography@gmail.com">akscanonphotography@gmail.com</a>.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send message';
+    }
   });
 </script>
 </body>
