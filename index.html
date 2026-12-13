@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AK Scanon Photography</title>
-<meta name="description" content="AK Scanon — sports, nature, gig, portrait and festival photography.">
+<title>AKs Canon Photography</title>
+<meta name="description" content="Gig, festival, sports, portrait and wildlife photography by AKs Canon Photography. Based in the UK and available for gigs, matchdays and events.">
+<meta name="theme-color" content="#0e0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AKs Canon Photography">
+<meta property="og:title" content="AKs Canon Photography">
+<meta property="og:description" content="Gig, festival, sports, portrait and wildlife photography by AKs Canon Photography. Based in the UK and available for gigs, matchdays and events.">
+<meta property="og:image" content="Photos/gigs/samfender.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-home">
@@ -31,14 +41,18 @@
          alt="Sam Fender performing live on stage">
   </div>
   <div class="hero-content container">
-    <p class="hero-eyebrow">AK Scanon Photography — est. gig one</p>
+    <p class="hero-eyebrow">AKs Canon Photography — est. gig one</p>
     <h1 class="hero-title">Shooting the<br><em>moment</em>.</h1>
     <p class="hero-sub">Live music, matchday chaos, quiet wildlife and everything loud in between. Based in the UK, available for gigs, fixtures and festivals.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-primary">Book a shoot</a>
+      <a href="#work" class="btn btn-ghost">See the work</a>
+    </div>
   </div>
   <div class="hero-scroll">SCROLL</div>
 </section>
 
-<section class="work">
+<section class="work" id="work">
   <div class="container">
     <div class="section-head">
       <h2>The Work</h2>
@@ -47,46 +61,80 @@
 
     <div class="bento">
       <a href="gigs.html" class="bento-tile large">
-        <img src="Photos/homepage/gigs.jpg"loading="lazy">
+        <img src="Photos/previews/homepage/gigs.jpg" data-full="Photos/homepage/gigs.jpg" alt="Live gig photography" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#ff2f6e"><h3>Gigs</h3><span>View →</span></span>
       </a>
 
-      <a href="sports.html" class="bento-tile placeholder" style="--tile-accent:#29e0c9">
-        <img src="Photos/homepage/sports.jpg"loading="lazy">
+      <a href="sports.html" class="bento-tile" style="--tile-accent:#29e0c9">
+        <img src="Photos/previews/homepage/sports.jpg" data-full="Photos/homepage/sports.jpg" alt="Sports photography" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#29e0c9"><h3>Sports</h3><span>View →</span></span>
       </a>
 
-      <a href="nature-and-wildlife.html" class="bento-tile placeholder" style="--tile-accent:#ffb200">
-        <img src="Photos/homepage/natureandwildlife.jpg"loading="lazy">
+      <a href="nature-and-wildlife.html" class="bento-tile" style="--tile-accent:#ffb200">
+        <img src="Photos/previews/homepage/natureandwildlife.jpg" data-full="Photos/homepage/natureandwildlife.jpg" alt="Nature and wildlife photography" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#ffb200"><h3>Nature &amp; Wildlife</h3><span>View →</span></span>
       </a>
 
-      <a href="portraits.html" class="bento-tile placeholder" style="--tile-accent:#b47cff">
-        <img src="Photos/homepage/portrait.jpg"loading="lazy">
+      <a href="portraits.html" class="bento-tile" style="--tile-accent:#b47cff">
+        <img src="Photos/previews/homepage/portrait.jpg" data-full="Photos/homepage/portrait.jpg" alt="Portrait photography" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#b47cff"><h3>Portraits</h3><span>View →</span></span>
       </a>
 
-      <a href="arsenal-parade.html" class="bento-tile placeholder" style="--tile-accent:#ef3340">
-        <img src="Photos/homepage/arsenalparade.jpg"loading="lazy">
+      <a href="arsenal-parade.html" class="bento-tile" style="--tile-accent:#ef3340">
+        <img src="Photos/previews/homepage/arsenalparade.jpg" data-full="Photos/homepage/arsenalparade.jpg" alt="Arsenal trophy parade" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#ef3340"><h3>Arsenal Parade</h3><span>View →</span></span>
       </a>
 
-      <a href="madcool.html" class="bento-tile placeholder" style="--tile-accent:#ff7a3c">
-        <img src="Photos/homepage/madcool2026.jpg"loading="lazy">
+      <a href="madcool.html" class="bento-tile" style="--tile-accent:#ff7a3c">
+        <img src="Photos/previews/homepage/madcool2026.jpg" data-full="Photos/homepage/madcool2026.jpg" alt="MadCool festival 2026 in Madrid" loading="lazy">
         <span class="bento-caption" style="--tile-accent:#ff7a3c"><h3>MadCool 2026</h3><span>View →</span></span>
       </a>
     </div>
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <img src="Photos/previews/gigs/thekooks1.jpg" data-full="Photos/gigs/thekooks1.jpg" alt="The Kooks on stage, photographed from the pit" loading="lazy">
+    </div>
+    <div class="about-text">
+      <p class="gallery-kicker">About</p>
+      <h2>Behind the lens</h2>
+      <p>I'm the photographer behind AKs Canon Photography, based in the UK and shooting wherever the noise is: the pit at a sold-out gig, the touchline on matchday, or a quiet trail with a long lens waiting for wildlife.</p>
+      <p>I like photos that feel like being there: the sweat, the light, the split second before it all goes off. Recent work includes MadCool Festival in Madrid, Arsenal's trophy parade, and the British F1 and MotoGP Grands Prix.</p>
+      <ul class="about-list">
+        <li><b>Gigs &amp; festivals</b> Live music, from small venues to festival main stages</li>
+        <li><b>Sport</b> Football, rugby and motorsport</li>
+        <li><b>Portraits</b> People, pets and personal projects</li>
+        <li><b>Nature &amp; wildlife</b> Landscapes and the animals in them</li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary">Work with me</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Got a gig, match or event coming up?</h2>
+      <p>Tell me the date and what you need, and I'll get back to you within a couple of days.</p>
+    </div>
+    <a href="contact.html" class="btn btn-primary">Get in touch</a>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="container">
-    <span class="logo" style="font-size:18px;">AKS Canon</span>
+    <span class="logo" style="font-size:18px;">AKs Canon Photography</span>
     <nav class="foot-links">
+      <a href="index.html">Home</a>
       <a href="gigs.html">Gigs</a>
       <a href="sports.html">Sports</a>
       <a href="nature-and-wildlife.html">Nature</a>
       <a href="portraits.html">Portraits</a>
+      <a href="arsenal-parade.html">Arsenal Parade</a>
+      <a href="madcool.html">MadCool</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="foot-social">

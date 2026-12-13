@@ -31,6 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* Grid images use small previews (Photos/previews/...) and keep the
+     original in data-full. If a preview is missing, fall back to the original. */
+  document.querySelectorAll('img[data-full]').forEach((img) => {
+    const useFull = () => { if (img.src !== img.dataset.full) img.src = img.dataset.full; };
+    img.addEventListener('error', useFull, { once: true });
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') useFull();
+  });
+
   /* Lightbox */
   const lightbox = document.querySelector('.lightbox');
   if (lightbox) {
@@ -55,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', () => {
         const img = item.querySelector('img');
         const caption = item.dataset.caption || img.alt;
-        open(img.src, caption);
+        open(img.dataset.full || img.src, caption);
       });
     });
 
