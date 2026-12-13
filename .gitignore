@@ -1,0 +1,9 @@
+# Visual Studio settings and cache (not part of the website)
+.vs/
+*.suo
+*.user
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
