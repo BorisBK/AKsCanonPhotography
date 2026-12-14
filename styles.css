@@ -24,14 +24,15 @@
 }
 
 /* Per-gallery accent, grounded in the subject of each set */
-.page-gigs      { --accent: #ff2f6e; }  /* stage magenta       */
-.page-sports    { --accent: #29e0c9; }  /* pitch-side cyan     */
-.page-nature    { --accent: #ffb200; }  /* golden hour amber   */
-.page-portraits { --accent: #b47cff; }  /* studio violet       */
-.page-arsenal   { --accent: #ef3340; }  /* Arsenal red         */
-.page-madcool   { --accent: #ff7a3c; }  /* festival sunset     */
-.page-home      { --accent: #ff2f6e; }
-.page-contact   { --accent: #ff2f6e; }
+.page-gigs                 { --accent: #ff2f6e; }  /* stage magenta       */
+.page-sports               { --accent: #29e0c9; }  /* pitch-side cyan     */
+.page-nature               { --accent: #ffb200; }  /* golden hour amber   */
+.page-portraits            { --accent: #b47cff; }  /* studio violet       */
+.page-arsenal              { --accent: #ef3340; }  /* Arsenal red         */
+.page-madcool              { --accent: #ff7a3c; }  /* festival sunset     */
+.page-all-points-east-2026 { --accent: #ff7a3c; }  /* Breach Red          */
+.page-home                 { --accent: #ff2f6e; }
+.page-contact              { --accent: #ff2f6e; }
 
 * { box-sizing: border-box; }
 
